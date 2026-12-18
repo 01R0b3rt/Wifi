@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wi-Fi Csatlakozás</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 20px;
+    }
+    .card {
+      background: #1e293b;
+      padding: 28px 24px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    h1 { margin: 0 0 20px; font-size: 22px; }
+    .box {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .label { font-size: 12px; color: #94a3b8; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .value { font-size: 18px; font-weight: 600; word-break: break-all; }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 12px;
+      background: #3b82f6;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:active { transform: scale(0.98); }
+    button.copied { background: #10b981; }
+    .hint { margin-top: 16px; font-size: 13px; color: #94a3b8; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>📶 Vendég Wi-Fi</h1>
+
+    <div class="box">
+      <div class="label">StudentTechLab (SSID)</div>
+      <div class="value" id="ssid">StudentTechLab</div>
+    </div>
+
+    <div class="box">
+      <div class="label">Jelszó</div>
+      <div class="value" id="pass">StudentTechLab_Member</div>
+    </div>
+
+    <button id="copyBtn" onclick="copyPassword()">Jelszó másolása</button>
+
+    <div class="hint">
+      Másolás után nyisd meg a <b>Beállítások → Wi-Fi</b> menüt, válaszd ki a hálózatot, és illeszd be a jelszót.
+    </div>
+  </div>
+
+  <script>
+    function copyPassword() {
+      const pass = document.getElementById("pass").innerText;
+      const btn = document.getElementById("copyBtn");
+      navigator.clipboard.writeText(pass).then(() => {
+        btn.innerText = "✓ Másolva!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.innerText = "Jelszó másolása";
+          btn.classList.remove("copied");
+        }, 2500);
+      }).catch(() => {
+        alert("Nem sikerült automatikusan másolni, jelöld ki kézzel a jelszót.");
+      });
+    }
+  </script>
+</body>
+</html>
